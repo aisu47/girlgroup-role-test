@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>你天生是女团里的哪个担当？</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;min-height:100vh;color:#fff;
+background:linear-gradient(160deg,#2a0a4a 0%,#6d28a8 35%,#d63384 70%,#ff7eb6 100%);background-attachment:fixed}
+.wrap{max-width:520px;margin:0 auto;padding:28px 20px 48px;min-height:100vh;display:flex;flex-direction:column}
+.screen{display:none;flex-direction:column;flex:1}
+.screen.on{display:flex}
+.badge{align-self:center;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.45);
+padding:6px 16px;border-radius:999px;font-size:13px;letter-spacing:3px;margin-top:18px}
+h1{font-size:52px;line-height:1.15;font-weight:900;text-align:center;margin:26px 0 8px;
+text-shadow:0 4px 24px rgba(255,105,180,.65)}
+h1 .hl{background:linear-gradient(90deg,#ffd6f2,#fff,#c4b5fd);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{text-align:center;font-size:16px;opacity:.92;line-height:1.7;margin:10px 6px 0}
+.roles{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:26px 0 6px}
+.roles span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);
+padding:7px 14px;border-radius:999px;font-size:14px}
+.btn{display:block;width:100%;border:none;cursor:pointer;border-radius:999px;padding:18px;
+font-size:20px;font-weight:800;color:#7b1e63;background:linear-gradient(90deg,#fff,#ffd6f2);
+box-shadow:0 10px 30px rgba(0,0,0,.28);margin-top:30px}
+.btn:active{transform:scale(.98)}
+.btn.ghost{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.5);box-shadow:none;font-size:16px;padding:14px}
+.note{text-align:center;font-size:12px;opacity:.75;margin-top:18px;line-height:1.6}
+.topbar{display:flex;align-items:center;gap:12px;margin-top:8px}
+.back{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.4);color:#fff;
+border-radius:999px;padding:8px 16px;font-size:14px;cursor:pointer}
+.back:disabled{opacity:.35}
+.prog{flex:1;height:10px;background:rgba(255,255,255,.25);border-radius:999px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#ffd6f2,#fff);transition:width .35s}
+.qnum{text-align:center;font-size:14px;letter-spacing:2px;opacity:.9;margin-top:26px}
+.qtext{font-size:27px;font-weight:800;line-height:1.45;text-align:center;margin:14px 2px 28px;min-height:78px}
+.opt{display:block;width:100%;text-align:left;cursor:pointer;color:#fff;font-size:17px;line-height:1.5;
+background:rgba(255,255,255,.14);border:1.5px solid rgba(255,255,255,.4);border-radius:18px;
+padding:17px 18px;margin-bottom:14px}
+.opt:active,.opt.sel{background:rgba(255,255,255,.92);color:#7b1e63;border-color:#fff}
+.rbadge{align-self:center;margin-top:14px;font-size:13px;letter-spacing:4px;opacity:.95}
+.rname{font-size:56px;font-weight:900;text-align:center;line-height:1.15;margin:10px 0 4px;
+text-shadow:0 4px 26px rgba(255,105,180,.7)}
+.rtag{text-align:center;font-size:17px;opacity:.95;margin-bottom:24px}
+.card{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.38);border-radius:20px;padding:18px;margin-bottom:14px}
+.card p{font-size:15.5px;line-height:1.75;margin-bottom:10px}
+.card p:last-child{margin-bottom:0}
+.card b{color:#ffd6f2}
+.bars{margin-top:4px}
+.bar{display:flex;align-items:center;gap:10px;font-size:13.5px;margin-bottom:9px}
+.bar .nm{width:86px;text-align:right;flex:none}
+.bar .tr{flex:1;height:12px;background:rgba(255,255,255,.22);border-radius:999px;overflow:hidden}
+.bar .tr i{display:block;height:100%;background:linear-gradient(90deg,#ff9ecd,#fff);border-radius:999px}
+.bar .pc{width:42px;flex:none}
+#cardImg{width:100%;border-radius:18px;margin-top:16px;display:none;box-shadow:0 12px 34px rgba(0,0,0,.35)}
+.hint{text-align:center;font-size:13px;opacity:.85;margin-top:10px;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<section id="s-start" class="screen on">
+  <div class="badge">GIRL GROUP TEST</div>
+  <h1>你天生是<br><span class="hl">女团里的</span><br>哪个担当？</h1>
+  <p class="sub">20道日常小题，测出你的团内定位<br>C位、主唱、rapper、主舞、门面还是团宠忙内？</p>
+  <div class="roles"><span>天生C位</span><span>主唱大人</span><span>酷拽rapper</span><span>主舞魅力</span><span>门面氛围</span><span>团宠忙内</span></div>
+  <button class="btn" onclick="start()">开始测试</button>
+  <p class="note">凭第一反应选，约2分钟测完<br>趣味测试，不是心理诊断，图个乐就好</p>
+</section>
+
+<section id="s-quiz" class="screen">
+  <div class="topbar">
+    <button class="back" id="backBtn" onclick="goBack()">← 返回</button>
+    <div class="prog"><i id="progBar"></i></div>
+  </div>
+  <div class="qnum" id="qNum"></div>
+  <div class="qtext" id="qText"></div>
+  <div id="opts"></div>
+</section>
+
+<section id="s-result" class="screen">
+  <div class="rbadge" id="rEn"></div>
+  <div class="rname" id="rName"></div>
+  <div class="rtag" id="rTag"></div>
+  <div class="card" id="rCard"></div>
+  <div class="card"><p><b>你的担当成分</b></p><div class="bars" id="rBars"></div></div>
+  <button class="btn" onclick="saveCard()">生成结果卡保存晒图</button>
+  <img id="cardImg" alt="结果卡">
+  <p class="hint" id="saveHint"></p>
+  <button class="btn ghost" onclick="restart()">重新测试</button>
+  <p class="note">趣味测试，不是心理诊断 · 测完把结果发评论区，看看谁跟你一个团</p>
+</section>
+
+</div>
+<script>
+var QUESTIONS = [{"q": "朋友聚会刚开场，你通常是？", "opts": [{"t": 0, "x": "主动带气氛、cue流程，全场节奏我来控"}, {"t": 4, "x": "安安静静坐着，也总有人主动来找我聊天"}, {"t": 5, "x": "先找个最亲的人黏着，撒个娇热热身"}, {"t": 2, "x": "段子吐槽张口就来，负责把人逗笑"}]}, {"q": "选舞台服装，你第一眼看中哪套？", "opts": [{"t": 4, "x": "仙气飘飘的氛围感长裙"}, {"t": 2, "x": "街头感拉满的酷拽套装"}, {"t": 3, "x": "方便大动作、跳起来带风的利落装"}, {"t": 0, "x": "全场最闪的那套，一看就是C位装"}]}, {"q": "被夸哪一句，你最开心？", "opts": [{"t": 1, "x": "你唱歌也太好听了吧"}, {"t": 3, "x": "你跳舞的时候整个人在发光"}, {"t": 5, "x": "你怎么这么可爱，想rua"}, {"t": 0, "x": "你天生就是当明星的料"}]}, {"q": "压力大的时候，你怎么排解？", "opts": [{"t": 1, "x": "戴上耳机，把情绪唱出来"}, {"t": 2, "x": "写点词，把不满都押进韵里"}, {"t": 3, "x": "去跳一场舞，出汗就好了"}, {"t": 5, "x": "找姐姐们抱抱，被哄一哄"}]}, {"q": "团队里气氛有点僵，你会？", "opts": [{"t": 0, "x": "站出来协调，把话说开"}, {"t": 4, "x": "温温柔柔地缓和气氛"}, {"t": 5, "x": "卖个萌，把大家逗笑转移话题"}, {"t": 1, "x": "默默练歌，等气氛自己缓和下来"}]}, {"q": "你的手机相册里最多的是？", "opts": [{"t": 4, "x": "氛围感自拍和他拍"}, {"t": 3, "x": "舞蹈练习视频和直拍"}, {"t": 0, "x": "舞台照和大合照的正中间"}, {"t": 2, "x": "酷酷的穿搭和街拍"}]}, {"q": "朋友最常用哪个词形容你？", "opts": [{"t": 5, "x": "团宠，谁都想照顾你"}, {"t": 4, "x": "第一眼就被记住的氛围美人"}, {"t": 2, "x": "不好惹，但特别仗义"}, {"t": 1, "x": "一开口就让人起鸡皮疙瘩"}]}, {"q": "分part的时候，你最想拿哪段？", "opts": [{"t": 0, "x": "副歌C位，全场焦点"}, {"t": 1, "x": "高音part，一嗓子封神"}, {"t": 2, "x": "rap段，flow拉满"}, {"t": 3, "x": "dance break，全场尖叫"}]}, {"q": "上综艺做游戏，你的画风是？", "opts": [{"t": 5, "x": "游戏黑洞，但可爱到犯规"}, {"t": 2, "x": "毒舌金句频出，节目效果拉满"}, {"t": 0, "x": "控场型MC，流程稳稳的"}, {"t": 4, "x": "话不多，但镜头总忍不住切给你"}]}, {"q": "练习室里，你最常被看到在？", "opts": [{"t": 3, "x": "抠动作抠到最后一个拍子"}, {"t": 1, "x": "对着镜子练声、找共鸣"}, {"t": 0, "x": "带全队走位、对队形"}, {"t": 5, "x": "练完一遍就求夸夸"}]}, {"q": "拍照时你的招牌姿势是？", "opts": [{"t": 4, "x": "侧脸看远方，氛围感拿捏"}, {"t": 2, "x": "冷脸加手势，拽就完事"}, {"t": 5, "x": "wink比心，甜度超标"}, {"t": 0, "x": "正对镜头，女王气场全开"}]}, {"q": "粉丝最想看你做什么？", "opts": [{"t": 1, "x": "安可清唱，live实力认证"}, {"t": 3, "x": "直拍，动作干净利落"}, {"t": 4, "x": "出神图，每张都能当壁纸"}, {"t": 5, "x": "饭撒，挨个比心回应"}]}, {"q": "住宿舍的话，你是哪个角色？", "opts": [{"t": 5, "x": "被全宿舍照顾的忙内"}, {"t": 0, "x": "安排值日表的小队长"}, {"t": 1, "x": "早起吊嗓，是全宿舍的闹钟"}, {"t": 4, "x": "出门前帮大家看妆造的颜值担当"}]}, {"q": "看到不友好的评论，你的第一反应？", "opts": [{"t": 2, "x": "心里已经怼回去了，姐不惯着"}, {"t": 0, "x": "用下一个舞台证明自己"}, {"t": 1, "x": "唱首歌，把情绪都放进去"}, {"t": 5, "x": "委屈一下，被姐姐们哄好"}]}, {"q": "你梦想中的舞台名场面是？", "opts": [{"t": 0, "x": "万人合唱时站在正中间"}, {"t": 3, "x": "刀群舞整齐到全场起立"}, {"t": 4, "x": "大屏特写一出，全场屏住呼吸"}, {"t": 1, "x": "live高音稳稳顶上去，全场尖叫"}]}, {"q": "朋友心情低落，你怎么陪她？", "opts": [{"t": 4, "x": "安安静静陪着，听她说"}, {"t": 5, "x": "想尽办法逗她笑"}, {"t": 1, "x": "给她唱首歌哄她"}, {"t": 0, "x": "直接安排行程，拉她出去玩"}]}, {"q": "选一个发色出道，你选？", "opts": [{"t": 2, "x": "挑染酷色，个性拉满"}, {"t": 4, "x": "黑长直，氛围感天花板"}, {"t": 5, "x": "粉色双马尾，甜妹本妹"}, {"t": 3, "x": "高马尾，甩起来带风"}]}, {"q": "采访时被提问，你通常？", "opts": [{"t": 0, "x": "大方总结，条理清晰"}, {"t": 2, "x": "金句频出，记者都笑了"}, {"t": 1, "x": "被cue到就现场清唱一小段"}, {"t": 5, "x": "抢答，还带点小表情"}]}, {"q": "你觉得自己最大的魅力点是？", "opts": [{"t": 1, "x": "声音，一开口就抓耳"}, {"t": 3, "x": "身体律动，跟着音乐就对了"}, {"t": 4, "x": "眼神和氛围，看一眼就忘不掉"}, {"t": 5, "x": "亲和力，谁跟你在一起都放松"}]}, {"q": "出道曲选概念，你投哪一票？", "opts": [{"t": 0, "x": "女王自信风，气场全开"}, {"t": 2, "x": "girl crush，酷拽到底"}, {"t": 4, "x": "梦幻仙气风，美到不真实"}, {"t": 3, "x": "强劲舞蹈风，舞台炸场"}]}];
+var RESULTS = [{"name": "天生C位型", "en": "CENTER", "tag": "你往那一站，队形就有了中心。", "position": "团内定位：C位 / 队长气质，副歌和ending pose的常驻选手", "style": "适配女团风格：女王自信风、girl crush、万人演唱会型大团", "hidden": "隐藏气质：越是大场面越稳，压力越大越兴奋，天生的大心脏", "scene": "舞台名场面：副歌一响你走到正中间，全场灯光和镜头一起对准你"}, {"name": "主唱大人型", "en": "MAIN VOCAL", "tag": "一开口，全场都安静了。", "position": "团内定位：主唱，高音part和安可清唱都归你", "style": "适配女团风格：抒情vocal团、实力派女团、OST女王路线", "hidden": "隐藏气质：平时安安静静，一唱歌就像换了个人，情绪全在声音里", "scene": "舞台名场面：live高音稳稳顶上去，台下尖叫声浪一层盖一层"}, {"name": "酷拽rapper型", "en": "RAPPER", "tag": "姐的flow，不需要解释。", "position": "团内定位：rapper，rap段和综艺金句担当", "style": "适配女团风格：girl crush、嘻哈风、个性鲜明的酷飒团", "hidden": "隐藏气质：外表不好惹，其实最讲义气，护短第一名", "scene": "舞台名场面：rap段灯光一暗，你压着节拍走出来，全场跟着点头"}, {"name": "主舞魅力型", "en": "MAIN DANCER", "tag": "音乐一响，身体先于大脑动了。", "position": "团内定位：主舞，dance break和刀群舞的定海神针", "style": "适配女团风格：舞蹈实力团、舞台炸场型、直拍出圈路线", "hidden": "隐藏气质：对动作细节有强迫症，私下其实很爱笑，反差感拉满", "scene": "舞台名场面：dance break solo，动作干净利落，直拍播放量冲上热搜"}, {"name": "门面氛围型", "en": "VISUAL", "tag": "你不用说话，镜头会自己找你。", "position": "团内定位：门面 / 氛围担当，封面和大屏特写的常客", "style": "适配女团风格：梦幻仙气风、清纯氛围团、神图出圈路线", "hidden": "隐藏气质：看着高冷神秘，熟了之后其实软软的，很好相处", "scene": "舞台名场面：大屏特写切到你，全场倒吸一口气，神图当晚出圈"}, {"name": "团宠忙内型", "en": "MAKNAE", "tag": "全团的快乐源泉，姐姐们的心头肉。", "position": "团内定位：忙内 / 团宠，饭撒和综艺效果担当", "style": "适配女团风格：元气甜妹团、清新可爱风、综艺感拉满的团", "hidden": "隐藏气质：看着软萌，其实很有自己的想法，关键时刻超靠谱", "scene": "舞台名场面：ending wink加比心，台下粉丝心都化了，应援声最大"}];
+var AFFINITY = [4, 5, 3, 0, 1, 2];
+var cur = 0, answers = new Array(QUESTIONS.length).fill(-1), lastResult = null;
+
+function show(id){
+  document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('on')});
+  document.getElementById(id).classList.add('on');
+  window.scrollTo(0,0);
+}
+function start(){ cur = 0; answers.fill(-1); show('s-quiz'); renderQ(); }
+function restart(){ document.getElementById('cardImg').style.display='none';
+  document.getElementById('saveHint').textContent=''; start(); }
+function renderQ(){
+  var q = QUESTIONS[cur];
+  document.getElementById('qNum').textContent = '第 ' + (cur+1) + ' / ' + QUESTIONS.length + ' 题';
+  document.getElementById('qText').textContent = q.q;
+  document.getElementById('progBar').style.width = (cur / QUESTIONS.length * 100) + '%';
+  document.getElementById('backBtn').disabled = cur === 0;
+  var box = document.getElementById('opts'); box.innerHTML = '';
+  q.opts.forEach(function(o, i){
+    var b = document.createElement('button');
+    b.className = 'opt' + (answers[cur] === i ? ' sel' : '');
+    b.textContent = 'ABCD'[i] + '. ' + o.x;
+    b.onclick = function(){ pick(i); };
+    box.appendChild(b);
+  });
+}
+function pick(i){
+  answers[cur] = i;
+  if (cur < QUESTIONS.length - 1){ cur++; renderQ(); }
+  else finish();
+}
+function goBack(){ if (cur > 0){ cur--; renderQ(); } }
+function compute(){
+  var s = [0,0,0,0,0,0];
+  answers.forEach(function(a, qi){
+    var t = QUESTIONS[qi].opts[a].t;
+    s[t] += 3; s[AFFINITY[t]] += 1;
+  });
+  return s;
+}
+function finish(){
+  var s = compute();
+  var order = [0,1,2,3,4,5].sort(function(a,b){ return s[b]-s[a] || a-b; });
+  var top = order[0], second = order[1], total = s.reduce(function(x,y){return x+y},0);
+  lastResult = {top:top, second:second, scores:s, total:total, order:order};
+  var r = RESULTS[top];
+  document.getElementById('rEn').textContent = '✦ ' + r.en + ' ✦';
+  document.getElementById('rName').textContent = r.name;
+  document.getElementById('rTag').textContent = r.tag;
+  document.getElementById('rCard').innerHTML =
+    '<p><b>团内定位</b>　' + r.position.replace('团内定位：','') + '</p>' +
+    '<p><b>适配风格</b>　' + r.style.replace('适配女团风格：','') + '</p>' +
+    '<p><b>隐藏气质</b>　' + r.hidden.replace('隐藏气质：','') + '</p>' +
+    '<p><b>舞台名场面</b>　' + r.scene.replace('舞台名场面：','') + '</p>' +
+    '<p><b>第二担当</b>　' + RESULTS[second].name + '，' + RESULTS[second].tag + '</p>';
+  document.getElementById('rBars').innerHTML = order.map(function(i){
+    var pc = Math.round(s[i] / total * 100);
+    return '<div class="bar"><span class="nm">' + RESULTS[i].name + '</span>' +
+      '<span class="tr"><i style="width:' + pc + '%"></i></span>' +
+      '<span class="pc">' + pc + '%</span></div>';
+  }).join('');
+  show('s-result');
+}
+function wrapText(ctx, text, x, y, maxW, lh){
+  var line = '', yy = y;
+  for (var i = 0; i < text.length; i++){
+    var test = line + text[i];
+    if (ctx.measureText(test).width > maxW && line){ ctx.fillText(line, x, yy); line = text[i]; yy += lh; }
+    else line = test;
+  }
+  if (line) ctx.fillText(line, x, yy);
+  return yy + lh;
+}
+function drawCard(){
+  var W = 1080, H = 1350, c = document.createElement('canvas');
+  c.width = W; c.height = H;
+  var ctx = c.getContext('2d');
+  var g = ctx.createLinearGradient(0,0,W,H);
+  g.addColorStop(0,'#2a0a4a'); g.addColorStop(.4,'#6d28a8');
+  g.addColorStop(.75,'#d63384'); g.addColorStop(1,'#ff7eb6');
+  ctx.fillStyle = g; ctx.fillRect(0,0,W,H);
+  ctx.fillStyle = 'rgba(255,255,255,.14)';
+  [[880,180,150],[140,1120,190],[960,1180,90],[120,240,70]].forEach(function(p){
+    ctx.beginPath(); ctx.arc(p[0],p[1],p[2],0,Math.PI*2); ctx.fill();
+  });
+  ctx.textAlign = 'center'; ctx.fillStyle = '#fff';
+  ctx.font = '600 34px sans-serif';
+  ctx.fillText('✦ 你天生是女团里的哪个担当 ✦', W/2, 130);
+  var r = RESULTS[lastResult.top];
+  ctx.font = '700 40px sans-serif'; ctx.globalAlpha = .9;
+  ctx.fillText(r.en, W/2, 230); ctx.globalAlpha = 1;
+  ctx.font = '900 118px sans-serif';
+  ctx.fillText(r.name, W/2, 370);
+  ctx.font = '500 42px sans-serif';
+  ctx.fillText(r.tag, W/2, 452);
+  ctx.textAlign = 'left';
+  var y = 560, x = 110, maxW = W - 220;
+  ctx.font = '500 40px sans-serif';
+  y = wrapText(ctx, r.position, x, y, maxW, 58) + 18;
+  y = wrapText(ctx, r.style, x, y, maxW, 58) + 18;
+  y = wrapText(ctx, r.hidden, x, y, maxW, 58) + 18;
+  y = wrapText(ctx, r.scene, x, y, maxW, 58) + 18;
+  y = wrapText(ctx, '第二担当：' + RESULTS[lastResult.second].name, x, y, maxW, 58) + 34;
+  ctx.font = '600 36px sans-serif';
+  lastResult.order.slice(0,3).forEach(function(i){
+    var pc = Math.round(lastResult.scores[i] / lastResult.total * 100);
+    ctx.fillText(RESULTS[i].name, x, y);
+    ctx.fillStyle = 'rgba(255,255,255,.3)';
+    ctx.beginPath(); ctx.roundRect(x+300, y-30, 420, 30, 15); ctx.fill();
+    ctx.fillStyle = '#fff';
+    ctx.beginPath(); ctx.roundRect(x+300, y-30, 420*pc/100, 30, 15); ctx.fill();
+    ctx.fillText(pc + '%', x+745, y);
+    y += 64;
+  });
+  ctx.textAlign = 'center'; ctx.font = '500 32px sans-serif'; ctx.globalAlpha = .85;
+  ctx.fillText('趣味测试，不是心理诊断', W/2, H - 64);
+  return c;
+}
+function saveCard(){
+  var c = drawCard();
+  c.toBlob(function(blob){
+    var url = URL.createObjectURL(blob);
+    var img = document.getElementById('cardImg');
+    img.src = url; img.style.display = 'block';
+    var hint = document.getElementById('saveHint');
+    var file = new File([blob], 'girlgroup-role.png', {type:'image/png'});
+    if (navigator.canShare && navigator.canShare({files:[file]})){
+      navigator.share({files:[file], title:'我的女团担当'}).then(function(){
+        hint.textContent = '在分享菜单里选「存储图像」就能存进相册';
+      }).catch(function(){
+        hint.textContent = '长按上面的图片也可以保存到相册';
+      });
+    } else {
+      var a = document.createElement('a');
+      a.href = url; a.download = 'girlgroup-role.png'; a.click();
+      hint.textContent = '已尝试下载；如果没存上，长按上面的图片保存到相册';
+    }
+  }, 'image/png');
+}
+</script>
+</body>
+</html>
